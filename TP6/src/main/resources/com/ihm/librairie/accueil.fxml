@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.ListView?>
+<?import javafx.scene.control.ScrollPane?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+
+<BorderPane prefHeight="780.0" prefWidth="1100.0" style="-fx-background-color: #efebdc;" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.ihm.librairie.controleurs.AccueilControleur">
+    <top>
+        <fx:include source="navigation.fxml" />
+    </top>
+    <center>
+        <ScrollPane fitToHeight="true" fitToWidth="true" style="-fx-background-color: transparent;">
+            <content>
+                <VBox spacing="18.0" style="-fx-background-color: #efebdc;">
+                    <padding>
+                        <Insets bottom="24.0" left="28.0" right="28.0" top="22.0" />
+                    </padding>
+                    <children>
+                        <Label style="-fx-font-size: 19; -fx-font-weight: bold; -fx-text-fill: #1d4851;" text="Bienvenue à la librairie" wrapText="true" />
+                        <Label text="Consultez les livres, préparez votre panier et suivez vos commandes." wrapText="true" />
+                        <Label style="-fx-font-size: 19; -fx-font-weight: bold; -fx-text-fill: #1d4851;" text="Livres en vedette" wrapText="true" />
+                        <ListView fx:id="lvVedette" prefHeight="220.0">
+                            <placeholder>
+                                <Label text="Aucun livre disponible." wrapText="true" />
+                            </placeholder>
+                        </ListView>
+                        <HBox alignment="CENTER_RIGHT" spacing="12">
+                            <children>
+                                <Button minHeight="35.0" onAction="#afficherCatalogue" style="-fx-background-color: #1d4851; -fx-background-radius: 20;" text="Voir le catalogue" textFill="WHITE" />
+                                <Button defaultButton="true" minHeight="35.0" onAction="#voirLivre" style="-fx-background-color: darkred; -fx-text-fill: white; -fx-background-radius: 20;" text="Voir le livre sélectionné" />
+                            </children>
+                        </HBox>
+                    </children>
+                </VBox>
+            </content>
+        </ScrollPane>
+    </center>
+</BorderPane>

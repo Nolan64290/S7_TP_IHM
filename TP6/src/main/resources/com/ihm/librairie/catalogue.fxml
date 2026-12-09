@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<BorderPane xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" prefWidth="1100.0" prefHeight="780.0" style="-fx-background-color: #efebdc;" fx:controller="com.ihm.librairie.controleurs.CatalogueControleur">
+    <top>
+        <fx:include source="navigation.fxml"/>
+    </top>
+    <center>
+        <ScrollPane fitToWidth="true" fitToHeight="true" style="-fx-background-color: transparent;">
+            <content>
+                <VBox spacing="18.0" style="-fx-background-color: #efebdc;">
+                    <padding>
+                        <Insets top="22.0" right="28.0" bottom="24.0" left="28.0"/>
+                    </padding>
+                    <children>
+                        <Label text="Catalogue des livres" wrapText="true" style="-fx-font-size: 19; -fx-font-weight: bold; -fx-text-fill: #1d4851;"/>
+                        <VBox spacing="12.0">
+                            <children>
+                                <Label text="Rechercher par titre, auteur, éditeur ou genre" wrapText="true"/>
+                                <TextField fx:id="tfRecherche" prefWidth="340.0" minHeight="30.0" accessibleText="Rechercher par titre, auteur, éditeur ou genre" onAction="#rechercher"/>
+                            </children>
+                        </VBox>
+                        <HBox alignment="CENTER_LEFT" spacing="12">
+                            <children>
+                                <Label text="Genre" wrapText="true"/>
+                                <ComboBox fx:id="cbGenre" onAction="#rechercher" prefWidth="200.0"/>
+                                <Label text="Trier par" wrapText="true"/>
+                                <ComboBox fx:id="cbTri" onAction="#rechercher" prefWidth="200.0"/>
+                                <Button text="Réinitialiser les filtres" onAction="#reinitialiser" minHeight="35.0" style="-fx-background-color: #1d4851; -fx-background-radius: 20;" textFill="WHITE"/>
+                            </children>
+                        </HBox>
+                        <Label fx:id="lbResultats"/>
+                        <Label text="Titre - Auteur - Prix - Disponibilité" wrapText="true"/>
+                        <ListView fx:id="lvLivres" prefHeight="300.0">
+                            <placeholder>
+                                <Label text="Aucun livre ne correspond à la recherche. Modifiez les filtres." wrapText="true"/>
+                            </placeholder>
+                        </ListView>
+                        <HBox alignment="CENTER_RIGHT" spacing="12">
+                            <children>
+                                <Button fx:id="btnVoirLivre" text="Voir le livre sélectionné" onAction="#voirLivre" minHeight="35.0" style="-fx-background-color: darkred; -fx-text-fill: white; -fx-background-radius: 20;" defaultButton="true"/>
+                            </children>
+                        </HBox>
+                    </children>
+                </VBox>
+            </content>
+        </ScrollPane>
+    </center>
+</BorderPane>

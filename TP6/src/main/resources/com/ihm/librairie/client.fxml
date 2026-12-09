@@ -1,0 +1,99 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<BorderPane xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" prefWidth="1100.0" prefHeight="780.0" style="-fx-background-color: #efebdc;" fx:controller="com.ihm.librairie.controleurs.ClientControleur">
+    <top>
+        <fx:include source="navigation.fxml"/>
+    </top>
+    <center>
+        <ScrollPane fitToWidth="true" fitToHeight="true" style="-fx-background-color: transparent;">
+            <content>
+                <VBox spacing="18.0" style="-fx-background-color: #efebdc;">
+                    <padding>
+                        <Insets top="22.0" right="28.0" bottom="24.0" left="28.0"/>
+                    </padding>
+                    <children>
+                        <Label text="Votre espace client" wrapText="true" style="-fx-font-size: 19; -fx-font-weight: bold; -fx-text-fill: #1d4851;"/>
+                        <TabPane tabClosingPolicy="UNAVAILABLE" prefHeight="520.0">
+                            <tabs>
+                                <Tab text="Informations personnelles">
+                                    <content>
+                                        <VBox spacing="12.0">
+                                            <children>
+                                                <HBox alignment="CENTER_LEFT" spacing="12">
+                                                    <children>
+                                                        <VBox spacing="12.0">
+                                                            <children>
+                                                                <Label text="Nom *" wrapText="true"/>
+                                                                <TextField fx:id="tfNom" prefWidth="340.0" minHeight="30.0" accessibleText="Nom *"/>
+                                                            </children>
+                                                        </VBox>
+                                                        <VBox spacing="12.0">
+                                                            <children>
+                                                                <Label text="Prénom *" wrapText="true"/>
+                                                                <TextField fx:id="tfPrenom" prefWidth="340.0" minHeight="30.0" accessibleText="Prénom *"/>
+                                                            </children>
+                                                        </VBox>
+                                                    </children>
+                                                </HBox>
+                                                <HBox alignment="CENTER_LEFT" spacing="12">
+                                                    <children>
+                                                        <VBox spacing="12.0">
+                                                            <children>
+                                                                <Label text="Email du compte" wrapText="true"/>
+                                                                <TextField fx:id="tfEmail" prefWidth="340.0" minHeight="30.0" accessibleText="Email du compte" editable="false"/>
+                                                            </children>
+                                                        </VBox>
+                                                        <VBox spacing="12.0">
+                                                            <children>
+                                                                <Label text="Téléphone *" wrapText="true"/>
+                                                                <TextField fx:id="tfTelephone" prefWidth="340.0" minHeight="30.0" accessibleText="Téléphone *"/>
+                                                            </children>
+                                                        </VBox>
+                                                    </children>
+                                                </HBox>
+                                                <VBox spacing="12.0">
+                                                    <children>
+                                                        <Label text="Adresse complète *" wrapText="true"/>
+                                                        <TextField fx:id="tfAdresse" prefWidth="340.0" minHeight="30.0" accessibleText="Adresse complète *"/>
+                                                    </children>
+                                                </VBox>
+                                                <Label text="* Champs obligatoires. L’email sert d’identifiant du compte." wrapText="true"/>
+                                                <HBox alignment="CENTER_RIGHT" spacing="12">
+                                                    <children>
+                                                        <Button text="Enregistrer les modifications" onAction="#enregistrerProfil" minHeight="35.0" style="-fx-background-color: darkred; -fx-background-radius: 20;" textFill="WHITE" defaultButton="true"/>
+                                                    </children>
+                                                </HBox>
+                                            </children>
+                                        </VBox>
+                                    </content>
+                                </Tab>
+                                <Tab text="Historique des commandes">
+                                    <content>
+                                        <VBox spacing="12.0">
+                                            <children>
+                                                <ListView fx:id="lvCommandes" prefHeight="180.0">
+                                                    <placeholder>
+                                                        <Label text="Vous n’avez pas encore passé de commande." wrapText="true"/>
+                                                    </placeholder>
+                                                </ListView>
+                                                <TextArea fx:id="taCommande" editable="false" wrapText="true" prefHeight="200.0"/>
+                                                <Label text="Une commande En attente ou Validée peut être annulée. Les commandes Expédiées et Livrées restent consultables." wrapText="true"/>
+                                                <HBox alignment="CENTER_LEFT" spacing="12">
+                                                    <children>
+                                                        <Button fx:id="btnAnnuler" text="Annuler la commande sélectionnée" onAction="#annulerCommande" minHeight="35.0" style="-fx-background-color: darkred; -fx-background-radius: 20;" textFill="WHITE"/>
+                                                    </children>
+                                                </HBox>
+                                            </children>
+                                        </VBox>
+                                    </content>
+                                </Tab>
+                            </tabs>
+                        </TabPane>
+                    </children>
+                </VBox>
+            </content>
+        </ScrollPane>
+    </center>
+</BorderPane>

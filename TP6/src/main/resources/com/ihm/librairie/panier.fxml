@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<BorderPane xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" prefWidth="1100.0" prefHeight="780.0" style="-fx-background-color: #efebdc;" fx:controller="com.ihm.librairie.controleurs.PanierControleur">
+    <top>
+        <fx:include source="navigation.fxml"/>
+    </top>
+    <center>
+        <ScrollPane fitToWidth="true" fitToHeight="true" style="-fx-background-color: transparent;">
+            <content>
+                <VBox spacing="18.0" style="-fx-background-color: #efebdc;">
+                    <padding>
+                        <Insets top="22.0" right="28.0" bottom="24.0" left="28.0"/>
+                    </padding>
+                    <children>
+                        <Label text="Votre panier" wrapText="true" style="-fx-font-size: 19; -fx-font-weight: bold; -fx-text-fill: #1d4851;"/>
+                        <Label text="Livre - Quantité × Prix unitaire = Sous-total" wrapText="true"/>
+                        <ListView fx:id="lvPanier" prefHeight="200.0">
+                            <placeholder>
+                                <Label text="Votre panier est vide. Choisissez un livre dans le catalogue." wrapText="true"/>
+                            </placeholder>
+                        </ListView>
+                        <HBox alignment="CENTER_LEFT" spacing="12">
+                            <children>
+                                <Label text="Quantité de l’article sélectionné" wrapText="true"/>
+                                <TextField fx:id="tfQuantite" maxWidth="90.0" alignment="CENTER_RIGHT"/>
+                                <Button fx:id="btnSupprimer" text="Retirer cet article" onAction="#supprimerArticle" minHeight="35.0" style="-fx-background-color: darkred; -fx-background-radius: 20;" textFill="WHITE"/>
+                            </children>
+                        </HBox>
+                        <Label fx:id="lbMessage" wrapText="true" style="-fx-text-fill: darkred;"/>
+                        <Label text="Les prix se recalculent dès qu’une quantité valide est saisie. Livraison : 4,90 € par commande." wrapText="true"/>
+                        <VBox spacing="12.0">
+                            <children>
+                                <HBox alignment="CENTER_RIGHT" spacing="12">
+                                    <children>
+                                        <Label text="Sous-total" wrapText="true"/>
+                                        <Label fx:id="lbSousTotal" minWidth="120.0" alignment="CENTER_RIGHT"/>
+                                    </children>
+                                </HBox>
+                                <HBox alignment="CENTER_RIGHT" spacing="12">
+                                    <children>
+                                        <Label text="Frais de livraison" wrapText="true"/>
+                                        <Label fx:id="lbLivraison" minWidth="120.0" alignment="CENTER_RIGHT"/>
+                                    </children>
+                                </HBox>
+                                <HBox alignment="CENTER_RIGHT" spacing="12">
+                                    <children>
+                                        <Label text="Total" wrapText="true" style="-fx-font-size: 19; -fx-font-weight: bold; -fx-text-fill: #1d4851;"/>
+                                        <Label fx:id="lbTotal" minWidth="120.0" alignment="CENTER_RIGHT" style="-fx-font-size: 19; -fx-font-weight: bold;"/>
+                                    </children>
+                                </HBox>
+                            </children>
+                        </VBox>
+                        <HBox alignment="CENTER_RIGHT" spacing="12">
+                            <children>
+                                <Button text="Continuer les achats" onAction="#afficherCatalogue" minHeight="35.0" style="-fx-background-color: #1d4851; -fx-background-radius: 20;" textFill="WHITE"/>
+                                <Button fx:id="btnCommander" text="Passer commande" onAction="#commander" minHeight="35.0" style="-fx-background-color: darkred; -fx-background-radius: 20; -fx-text-fill: white;" defaultButton="true"/>
+                            </children>
+                        </HBox>
+                    </children>
+                </VBox>
+            </content>
+        </ScrollPane>
+    </center>
+</BorderPane>

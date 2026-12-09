@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<BorderPane xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" prefWidth="1100.0" prefHeight="780.0" style="-fx-background-color: #efebdc;" fx:controller="com.ihm.librairie.controleurs.CommandeControleur">
+    <top>
+        <fx:include source="navigation.fxml"/>
+    </top>
+    <center>
+        <ScrollPane fitToWidth="true" fitToHeight="true" style="-fx-background-color: transparent;">
+            <content>
+                <VBox spacing="18.0" style="-fx-background-color: #efebdc;">
+                    <padding>
+                        <Insets top="22.0" right="28.0" bottom="24.0" left="28.0"/>
+                    </padding>
+                    <children>
+                        <Label text="Confirmer votre commande" wrapText="true" style="-fx-font-size: 19; -fx-font-weight: bold; -fx-text-fill: #1d4851;"/>
+                        <Label fx:id="lbClient" wrapText="true"/>
+                        <VBox spacing="12.0">
+                            <children>
+                                <Label text="Adresse de livraison *" wrapText="true"/>
+                                <TextField fx:id="tfAdresse" prefWidth="340.0" minHeight="30.0" accessibleText="Adresse de livraison *"/>
+                            </children>
+                        </VBox>
+                        <Label text="Vérifiez les articles et le montant avant de confirmer." wrapText="true"/>
+                        <ListView fx:id="lvRecapitulatif" prefHeight="160.0">
+                            <placeholder>
+                                <Label text="Le panier est vide." wrapText="true"/>
+                            </placeholder>
+                        </ListView>
+                        <VBox spacing="12.0">
+                            <children>
+                                <HBox alignment="CENTER_RIGHT" spacing="12">
+                                    <children>
+                                        <Label text="Sous-total" wrapText="true"/>
+                                        <Label fx:id="lbSousTotal" minWidth="120.0" alignment="CENTER_RIGHT"/>
+                                    </children>
+                                </HBox>
+                                <HBox alignment="CENTER_RIGHT" spacing="12">
+                                    <children>
+                                        <Label text="Frais de livraison" wrapText="true"/>
+                                        <Label fx:id="lbLivraison" minWidth="120.0" alignment="CENTER_RIGHT"/>
+                                    </children>
+                                </HBox>
+                                <HBox alignment="CENTER_RIGHT" spacing="12">
+                                    <children>
+                                        <Label text="Total" wrapText="true" style="-fx-font-size: 19; -fx-font-weight: bold; -fx-text-fill: #1d4851;"/>
+                                        <Label fx:id="lbTotal" minWidth="120.0" alignment="CENTER_RIGHT" style="-fx-font-size: 19; -fx-font-weight: bold;"/>
+                                    </children>
+                                </HBox>
+                            </children>
+                        </VBox>
+                        <Label text="Le stock est vérifié lors de la validation. Le paiement est simulé pour le TP." wrapText="true"/>
+                        <HBox alignment="CENTER_RIGHT" spacing="12">
+                            <children>
+                                <Button text="Retour au panier" onAction="#afficherPanier" minHeight="35.0" style="-fx-background-color: #1d4851; -fx-background-radius: 20;" textFill="WHITE"/>
+                                <Button fx:id="btnValider" text="Confirmer la commande" onAction="#validerCommande" minHeight="35.0" style="-fx-background-color: darkred; -fx-text-fill: white; -fx-background-radius: 20;" defaultButton="true"/>
+                            </children>
+                        </HBox>
+                    </children>
+                </VBox>
+            </content>
+        </ScrollPane>
+    </center>
+</BorderPane>
